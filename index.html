@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilyasse Bakabou — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f9fb;
+  --bg-card: #ffffff;
+  --bg-nav: rgba(248,249,251,0.85);
+  --text: #1a1a1a;
+  --text-secondary: #666;
+  --text-muted: #999;
+  --accent: #2a7a8a;
+  --accent-light: rgba(42,122,138,0.08);
+  --accent-border: rgba(42,122,138,0.15);
+  --border: #e8e8e8;
+  --border-light: #f0f0f0;
+  --shadow: rgba(0,0,0,0.04);
+  --shadow-hover: rgba(0,0,0,0.08);
+  --icon-bg: rgba(42,122,138,0.08);
+  --toggle-bg: #e8e8e8;
+}
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg-card: #111111;
+  --bg-nav: rgba(10,10,10,0.85);
+  --text: #e0e0e0;
+  --text-secondary: #888;
+  --text-muted: #666;
+  --accent: #2a7a8a;
+  --accent-light: rgba(42,122,138,0.12);
+  --accent-border: rgba(42,122,138,0.25);
+  --border: #1a1a1a;
+  --border-light: #1a1a1a;
+  --shadow: rgba(0,0,0,0.2);
+  --shadow-hover: rgba(0,0,0,0.3);
+  --icon-bg: rgba(42,122,138,0.12);
+  --toggle-bg: #222;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text);
+  overflow-x: hidden; transition: background 0.4s, color 0.4s;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: var(--bg-nav); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 40px; display: flex; justify-content: space-between; align-items: center;
+}
+.nav-name { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+.nav-name span { color: var(--accent); font-weight: 800; }
+.nav-right { display: flex; align-items: center; gap: 28px; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* Theme toggle */
+.theme-toggle {
+  width: 44px; height: 24px; background: var(--toggle-bg); border-radius: 12px;
+  position: relative; cursor: pointer; transition: background 0.3s; border: none;
+  flex-shrink: 0;
+}
+.theme-toggle::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; background: var(--accent); border-radius: 50%;
+  transition: transform 0.3s;
+}
+[data-theme="dark"] .theme-toggle::after { transform: translateX(20px); }
+.toggle-icon { font-size: 14px; color: var(--text-muted); flex-shrink: 0; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: auto; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center;
+  padding: 120px 60px 40px; max-width: 900px; margin: 0 auto;
+}
+.hero-tag {
+  display: inline-block; background: var(--accent-light); color: var(--accent);
+  padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 28px; width: fit-content;
+}
+.hero h1 {
+  font-size: 56px; font-weight: 800; color: var(--text); line-height: 1.1; letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p {
+  font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 580px; margin-bottom: 36px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: #fff; padding: 14px 32px; border-radius: 10px;
+  text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+.btn-secondary {
+  background: transparent; color: var(--text-secondary); padding: 14px 32px; border-radius: 10px;
+  text-decoration: none; font-weight: 500; font-size: 15px; border: 1px solid var(--border);
+  transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── SECTIONS ─── */
+section { padding: 50px 60px; max-width: 1200px; margin: 0 auto; }
+.section-label {
+  color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-size: 36px; font-weight: 800; color: var(--text); letter-spacing: -1px; margin-bottom: 12px;
+}
+.divider { width: 60px; height: 3px; background: var(--accent); border-radius: 3px; margin-bottom: 32px; }
+
+/* ─── SERVICES ─── */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.service-card {
+  background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 32px;
+  transition: all 0.3s; box-shadow: 0 2px 12px var(--shadow);
+}
+.service-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 24px var(--shadow-hover); }
+.service-icon {
+  width: 48px; height: 48px; border-radius: 12px; background: var(--icon-bg);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+  color: var(--accent); font-size: 20px;
+}
+.service-card h3 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.service-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+/* ─── PROJETS ─── */
+.projects-grid { display: flex; flex-direction: column; gap: 20px; }
+.project-card {
+  background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px;
+  padding: 36px; display: flex; gap: 32px; align-items: flex-start; transition: all 0.3s;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.project-card:hover { border-color: var(--accent); box-shadow: 0 8px 24px var(--shadow-hover); }
+.project-number {
+  font-size: 48px; font-weight: 800; color: var(--accent-border); line-height: 1; flex-shrink: 0;
+  min-width: 60px;
+}
+.project-info { flex: 1; }
+.project-client {
+  font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+.project-info h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.project-info p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+.tech-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tech-tag {
+  background: var(--accent-light); color: var(--accent); padding: 4px 12px;
+  border-radius: 6px; font-size: 12px; font-weight: 500;
+}
+
+/* ─── EXPERIENCE ─── */
+.exp-timeline { position: relative; padding-left: 32px; }
+.exp-timeline::before {
+  content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--border);
+}
+.exp-item { margin-bottom: 40px; position: relative; }
+.exp-item::before {
+  content: ''; position: absolute; left: -28px; top: 8px;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg);
+}
+.exp-date { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.exp-item h3 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.exp-company { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
+.exp-item p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+/* ─── COMPETENCES ─── */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+.skill-group h3 {
+  font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 16px;
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+.skill-list { display: flex; flex-direction: column; gap: 12px; }
+.skill-row { display: flex; justify-content: space-between; align-items: center; }
+.skill-name { font-size: 14px; color: var(--text-secondary); }
+.skill-bar { width: 100px; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.skill-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+
+/* ─── CONTACT ─── */
+.contact-section {
+  background: var(--bg-card); border: 1px solid var(--accent-border);
+  border-radius: 24px; padding: 48px; text-align: center;
+  margin: 0 60px 60px; box-shadow: 0 4px 20px var(--shadow);
+}
+.contact-section h2 { font-size: 36px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+.contact-section p { font-size: 16px; color: var(--text-secondary); margin-bottom: 36px; }
+.contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.contact-link {
+  display: flex; align-items: center; gap: 10px; background: var(--accent-light);
+  border: 1px solid var(--accent-border); padding: 14px 24px; border-radius: 12px;
+  color: var(--accent); text-decoration: none; font-weight: 500; font-size: 14px; transition: all 0.3s;
+}
+.contact-link:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+.contact-link:hover i { color: #fff; }
+.contact-link i { font-size: 16px; color: var(--accent); transition: color 0.3s; }
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center; padding: 32px 60px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text-muted);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 40px; }
+  .hero h1 { font-size: 36px; }
+  .hero p { font-size: 16px; }
+  section { padding: 40px 24px; }
+  .section-title { font-size: 28px; }
+  .project-card { flex-direction: column; gap: 16px; padding: 24px; }
+  .project-number { font-size: 36px; }
+  .contact-section { margin: 0 20px 60px; padding: 40px 24px; }
+  .contact-section h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">IB <span>Studio</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <i class="fa-regular fa-sun toggle-icon"></i>
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer de theme"></button>
+    <i class="fa-regular fa-moon toggle-icon"></i>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag"><i class="fa-solid fa-circle" style="font-size:6px;vertical-align:middle;margin-right:6px;color:#27ae60"></i> Disponible pour vos projets</div>
+  <h1>La technologie<br>au service de <span>votre metier.</span></h1>
+  <p>Ingenieur en systemes embarques et IA, je concois des solutions sur mesure : applications mobiles, outils d'automatisation, plateformes IoT et intelligence artificielle.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary"><i class="fa-regular fa-envelope"></i> Me contacter</a>
+    <a href="#projets" class="btn-secondary"><i class="fa-solid fa-arrow-down"></i> Voir mes projets</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">Ce que je propose</div>
+  <h2 class="section-title">Services</h2>
+  <div class="divider"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+      <h3>Developpement mobile & web</h3>
+      <p>Applications React Native, sites web, APIs REST. Du prototype a la mise en production.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+      <h3>Intelligence artificielle</h3>
+      <p>Chatbots, assistants IA, NLP, deep learning, integration d'APIs OpenAI. L'IA adaptee a votre metier.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+      <h3>Automatisation & outils</h3>
+      <p>Outils de traitement de donnees, scripts d'automatisation, generation de rapports. Gagnez du temps.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+      <h3>IoT & systemes embarques</h3>
+      <p>Capteurs connectes, plateformes de collecte de donnees, architectures cloud AWS/MQTT.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <h3>Data & analytics</h3>
+      <p>Analyse de donnees industrielles, dashboards, prediction avec machine learning.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fa-solid fa-lightbulb"></i></div>
+      <h3>Conseil technique</h3>
+      <p>Audit de vos outils, recommandations d'architecture, accompagnement de projet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="section-label">Realisations</div>
+  <h2 class="section-title">Projets</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <div class="project-info">
+        <div class="project-client">Ampere Software Technology (Renault Group)</div>
+        <h3>Outil automatise de traitement de donnees V2G</h3>
+        <p>Developpement d'un outil complet avec interface graphique pour l'analyse de signaux CAN et HEVC : import de fichiers .mdf/.mf4, traitement de donnees avec dictionnaires dynamiques, generation de rapports HTML structures.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Pandas</span>
+          <span class="tech-tag">NumPy</span>
+          <span class="tech-tag">GUI</span>
+          <span class="tech-tag">HTML/CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <div class="project-info">
+        <div class="project-client">ESIEE Paris — Projet de fin d'etudes</div>
+        <h3>Dispositif IoT de mesure et prediction energetique</h3>
+        <p>Conception d'un appareil portable mesurant des parametres physiques en temps reel avec prediction de consommation energetique par apprentissage supervise. Connectivite BLE, Wi-Fi et LoRaWAN, base PostgreSQL sur AWS.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">ESP32</span>
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">AWS</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Machine Learning</span>
+          <span class="tech-tag">LoRaWAN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <div class="project-info">
+        <div class="project-client">ESIEE Paris</div>
+        <h3>Plateforme IoT de collecte de donnees industrielles</h3>
+        <p>Architecture cloud sur AWS pour ingerer et traiter des flux de capteurs industriels en temps reel. Pipeline MQTT, Node-RED, PostgreSQL avec validation, normalisation et monitoring.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">AWS</span>
+          <span class="tech-tag">MQTT</span>
+          <span class="tech-tag">Node-RED</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <div class="project-info">
+        <div class="project-client">ESIEE Paris</div>
+        <h3>Bot de recommandation de contenu par deep learning</h3>
+        <p>Solution de web scraping intelligente exploitant l'API OpenAI et le NLP pour analyser des requetes, extraire des mots-cles et suggerer du contenu pertinent par similarite semantique.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">OpenAI API</span>
+          <span class="tech-tag">Deep Learning</span>
+          <span class="tech-tag">NLP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">05</div>
+      <div class="project-info">
+        <div class="project-client">ESIEE Paris</div>
+        <h3>Systeme radar automatique avec interface graphique</h3>
+        <p>Systeme de detection d'obstacles sur carte NXP : capteur ultrasonique, affichage LCD temps reel, alertes LED/buzzer multi-niveaux, interface Python connectee a la carte.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">C/Embedded</span>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">NXP</span>
+          <span class="tech-tag">MCUXpresso</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Parcours</h2>
+  <div class="divider"></div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-date">Oct 2023 — Sept 2026</div>
+      <h3>Apprentice Engineer — System Validation & Tool Development</h3>
+      <div class="exp-company">Ampere Software Technology (Renault Group) — Guyancourt</div>
+      <p>Developpement d'outils de traitement automatise de donnees pour la validation de vehicules electriques. Analyse de signaux CAN/HEVC, generation de rapports, protocoles de communication.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">2023 — 2026</div>
+      <h3>Formation ingenieur — Systemes embarques</h3>
+      <div class="exp-company">ESIEE Paris — Ecole d'ingenieurs</div>
+      <p>Specialisation en systemes embarques, IoT, intelligence artificielle et developpement logiciel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section>
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Competences</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3><i class="fa-solid fa-code" style="margin-right:6px"></i> Langages</h3>
+      <div class="skill-list">
+        <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">JavaScript / React</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Java</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">C / Embedded</span><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">SQL</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3><i class="fa-solid fa-cloud" style="margin-right:6px"></i> Cloud & DevOps</h3>
+      <div class="skill-list">
+        <div class="skill-row"><span class="skill-name">AWS</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Docker</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">MQTT / Node-RED</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">PostgreSQL</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3><i class="fa-solid fa-brain" style="margin-right:6px"></i> IA & Data</h3>
+      <div class="skill-list">
+        <div class="skill-row"><span class="skill-name">OpenAI / LLMs</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Deep Learning</span><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">Pandas / NumPy</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">NLP</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3><i class="fa-solid fa-microchip" style="margin-right:6px"></i> Embarque & IoT</h3>
+      <div class="skill-list">
+        <div class="skill-row"><span class="skill-name">ESP32 / Arduino</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">NXP / MCUXpresso</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">BLE / LoRaWAN</span><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+        <div class="skill-row"><span class="skill-name">FPGA</span><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-section">
+  <h2>Un projet en tete ?</h2>
+  <p>Discutons-en. Je suis disponible pour des missions freelance et des collaborations.</p>
+  <div class="contact-links">
+    <a href="mailto:ilyasse.bakabou@gmail.com" class="contact-link">
+      <i class="fa-regular fa-envelope"></i> ilyasse.bakabou@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/ilyasse-b-7785b6208/" target="_blank" class="contact-link">
+      <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <i class="fa-regular fa-copyright"></i> 2026 Ilyasse Bakabou — Tous droits reserves.
+</footer>
+
+<script>
+const toggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+const saved = localStorage.getItem('theme');
+if (saved) html.setAttribute('data-theme', saved);
+toggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+</script>
+
+</body>
+</html>
